@@ -2,336 +2,283 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>תרגילי צוואר: השגרה היומית</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120a24">
+<title>תרגילים: צוואר, חדר כושר, יוגה ובית</title>
 <style>
-  :root{--bg:#120a24;--card:#1d1138;--line:#35225f;--violet:#6d28d9;--gold:#e3b959;--text:#f3effb;--soft:#bfb3d9}
-  *{box-sizing:border-box}
+  :root{--bg:#120a24;--card:#1d1138;--deep:#170d2e;--line:#35225f;--violet:#6d28d9;--gold:#e3b959;--text:#f3effb;--soft:#bfb3d9;--ok:#4ade80;--care:#fbbf24;--skip:#f87171}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden}
-  main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-  h1{font-size:28px;line-height:1.25;margin:8px 0 6px}
-  .sub{color:var(--soft);margin:0 0 18px}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
-  .rules{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .rule{background:#170d2e;border:1px solid var(--line);border-radius:14px;padding:12px}
-  .rule b{display:block;color:var(--gold);font-size:22px;line-height:1.2}
-  .rule span{color:var(--soft);font-size:16px}
-  h2{font-size:15px;letter-spacing:.04em;color:var(--gold);margin:26px 0 10px;font-weight:700}
-  .ex-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-  .num{flex:0 0 40px;height:40px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px}
-  .ex-head h3{margin:0;font-size:22px;line-height:1.25}
-  .en{display:block;color:var(--soft);font-size:15px;font-weight:400;direction:ltr;text-align:right}
-  .pics{display:grid;gap:8px;margin:0 0 12px}
-  .pics.three{grid-template-columns:repeat(3,1fr)}
-  .pics img{width:100%;display:block;border-radius:12px;background:#fff}
-  .pics figure{margin:0}
-  .pics figcaption{color:var(--soft);font-size:14px;text-align:center;margin-top:4px}
-  ol{margin:0 0 12px;padding-inline-start:22px}
-  li{margin-bottom:6px}
-  .dose{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-  .dose span{background:#170d2e;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:16px;font-weight:600}
-  .watch{color:var(--soft);font-size:16px;margin:0 0 12px}
-  .watch b{color:var(--text)}
-  button.done{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#170d2e;color:var(--text);font-size:18px;font-family:inherit;font-weight:600;cursor:pointer}
-  button.done.on{background:var(--gold);border-color:var(--gold);color:#1a1030}
-  .progress{position:sticky;top:0;z-index:5;background:rgba(18,10,36,.94);backdrop-filter:blur(6px);padding:10px 0;margin:0 0 6px;color:var(--soft);font-size:16px}
-  .bar{height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
-  .stop li{margin-bottom:4px}
-  .src{color:var(--soft);font-size:15px}
-  .src a{color:var(--gold);word-break:break-word}
+  button{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:5;background:rgba(18,10,36,.97);border-bottom:1px solid var(--line);padding:8px 0 8px}
+  .top{display:flex;gap:6px;padding:0 10px 8px;max-width:620px;margin:0 auto}
+  .sec{flex:1 1 0;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--deep);color:var(--soft);font-size:15px;font-weight:700;border-radius:12px;padding:6px 2px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sec.on{background:var(--gold);border-color:var(--gold);color:#1a1030}
+  .sec.homebtn{flex:0 0 46px;font-size:20px;line-height:1}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:0 12px 2px;scrollbar-width:none;max-width:620px;margin:0 auto}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:var(--deep);color:var(--soft);font-size:16px;font-weight:600;padding:8px 14px;border-radius:999px;min-height:44px;cursor:pointer}
+  .tab.on{background:var(--violet);border-color:var(--violet);color:#fff}
+  .tab small{font-weight:400;opacity:.8;margin-inline-start:4px}
+  .dots{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0;max-width:620px;margin:0 auto}
+  .dot{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--deep);color:var(--soft);font-size:15px;font-weight:700;cursor:pointer;padding:0}
+  .dot.on{background:var(--gold);border-color:var(--gold);color:#1a1030}
+  .dot.done{border-color:var(--ok);color:var(--ok)}
+  .dot.on.done{background:var(--ok);color:#06270f}
+  main{max-width:620px;margin:0 auto;padding:12px 14px 110px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .badge{display:inline-block;font-size:15px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+  .b-ok{background:rgba(74,222,128,.14);color:var(--ok);border:1px solid rgba(74,222,128,.4)}
+  .b-care{background:rgba(251,191,36,.14);color:var(--care);border:1px solid rgba(251,191,36,.4)}
+  .b-skip{background:rgba(248,113,113,.14);color:var(--skip);border:1px solid rgba(248,113,113,.4)}
+  h1{font-size:25px;line-height:1.25;margin:0 0 2px}
+  .en{color:var(--soft);font-size:16px;margin:0 0 12px;direction:ltr;text-align:right}
+  .nums{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:0 0 12px}
+  .num{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+  .num b{display:block;color:var(--gold);font-size:20px;line-height:1.2;direction:ltr}
+  .num>span{color:var(--soft);font-size:14px}
+  .num b.sm{font-size:15.5px;line-height:1.55;white-space:nowrap}
+  .pic{margin:0 0 12px;border-radius:14px;overflow:hidden;background:#0c0619;border:1px solid var(--line)}
+  .pic img{display:block;width:100%;height:auto;min-height:60px}
+  .pic.tall{background:#fff}
+  .pic.tall img{width:auto;max-width:100%;max-height:58vh;margin:0 auto}
+  .pic figcaption{font-size:15px;color:var(--soft);padding:7px 12px;background:var(--deep)}
+  .pic .two{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);padding:6px 12px;background:var(--deep)}
+  .pic .cr{font-size:12.5px;color:var(--soft);opacity:.8;padding:4px 12px;background:var(--deep);direction:ltr;text-align:left}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+  .trio .pic{margin:0}
+  .trio .pic figcaption{text-align:center;padding:4px}
+  ol{margin:0 0 12px;padding:0;list-style:none;counter-reset:s}
+  ol li{counter-increment:s;position:relative;padding:0 38px 0 0;margin:0 0 8px}
+  ol li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--violet);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .neck{background:var(--deep);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+  .neck b{color:var(--gold)}
+  .done{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--deep);color:var(--text);font-weight:700;cursor:pointer}
+  .done.on{background:rgba(74,222,128,.16);border-color:var(--ok);color:var(--ok)}
+  .bar{position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(18,10,36,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .bar div{max-width:620px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .nav{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--deep);color:var(--text);font-weight:700;cursor:pointer}
+  .nav.next{background:var(--violet);border-color:var(--violet);color:#fff}
+  .nav:disabled{opacity:.35}
+  .pos{flex:0 0 auto;color:var(--soft);font-size:15px;min-width:64px;text-align:center}
+  h2{font-size:15px;letter-spacing:.03em;color:var(--gold);margin:18px 0 8px}
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+  .rule{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .rule b{display:block;color:var(--gold);font-size:20px;line-height:1.25}
+  .rule>span{color:var(--soft);font-size:15px}
+  .row{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px;color:var(--text);cursor:pointer;min-height:56px}
+  .row i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--violet);font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .row>span{flex:1}
+  .row em{font-style:normal;color:var(--gold);font-size:15px;direction:ltr;white-space:nowrap}
+  .row em.he{direction:rtl}
+  .row.done i{background:var(--ok);color:#06270f}
+  p{margin:0 0 10px}
+  .soft{color:var(--soft);font-size:16px}
+  .skipitem{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px}
+  .skipitem b{display:block}
+  .skipitem>span{color:var(--soft);font-size:16px}
+  .hero{padding:6px 2px 12px}
+  .hero h1{font-size:28px}
+  .big{display:block;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);position:relative}
+  .big b{display:block;font-size:23px;line-height:1.25}
+  .big>span{display:block;color:var(--soft);font-size:16px;margin-top:2px;padding-inline-end:70px}
+  .big em{position:absolute;inset-inline-end:16px;top:16px;font-style:normal;color:var(--gold);font-weight:700;font-size:26px;line-height:1.1;text-align:center}
+  .big em small{display:block;font-size:12.5px;font-weight:400;color:var(--soft)}
+  .big u{display:block;text-decoration:none;height:5px;border-radius:5px;background:var(--line);margin-top:12px;overflow:hidden}
+  .big u s{display:block;height:100%;background:var(--ok);text-decoration:none}
+  .linkbtn{background:none;border:0;color:var(--gold);text-decoration:underline;padding:8px 0;cursor:pointer;font-size:16px}
+  .credit{font-size:14px;color:var(--soft);margin:0 0 8px;word-break:break-word}
+  .credit a{color:var(--gold)}
+  .credit bdi{direction:ltr}
 </style>
 </head>
 <body>
-<main>
-  <h1>תרגילי צוואר: השגרה היומית</h1>
-  <p class="sub">17 תרגילים בשלושה סטים. סט 1 הוא הבסיס של כל יום. סטים 2 ו־3 הם לגיוון: אחד מהם ביום, לסירוגין.</p>
-
-  <div class="box rules">
-    <div class="rule"><b>2–3 פעמים</b><span>ביום</span></div>
-    <div class="rule"><b>5–10 דקות</b><span>בכל פעם</span></div>
-    <div class="rule"><b>עד 3 מתוך 10</b><span>אי־נוחות קלה בסדר</span></div>
-    <div class="rule"><b>לאט</b><span>בלי תנופה ובלי לדחוף</span></div>
-  </div>
-
-  <div class="progress"><span id="count">0 מתוך 5 היום</span><div class="bar"><i id="fill"></i></div></div>
-
-  <h2>סט 1 · הבסיס הקבוע: כל יום, 2–3 פעמים</h2>
-
-  <section class="box" data-ex="1">
-    <div class="ex-head"><div class="num">1</div><h3>סנטר פנימה<span class="en">Chin tuck</span></h3></div>
-    <div class="pics"><img src="nx-chin-tuck.jpg" alt="מבט מהצד: הסנטר נמשך ישר אחורה"></div>
-    <ol>
-      <li>לשבת או לעמוד זקוף, מבט ישר קדימה.</li>
-      <li>למשוך את הסנטר ישר אחורה, כמו "סנטר כפול".</li>
-      <li>הראש לא עולה ולא יורד, רק מחליק אחורה.</li>
-    </ol>
-    <div class="dose"><span>5 שניות</span><span>10 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> לא להוריד את הסנטר לחזה.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="2">
-    <div class="ex-head"><div class="num">2</div><h3>קירוב שכמות<span class="en">Shoulder blade squeeze</span></h3></div>
-    <div class="pics"><img src="nx-shoulder-squeeze.jpg" alt="מבט מאחור: השכמות מתקרבות זו לזו"></div>
-    <ol>
-      <li>לשבת זקוף, ידיים רפויות לצד הגוף.</li>
-      <li>לקרב את השכמות זו לזו, אחורה ולמטה.</li>
-      <li>להחזיק ולשחרר לאט.</li>
-    </ol>
-    <div class="dose"><span>5 שניות</span><span>10 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> הכתפיים לא עולות לאוזניים.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="3">
-    <div class="ex-head"><div class="num">3</div><h3>לחיצה סטטית עם היד<span class="en">Neck isometrics</span></h3></div>
-    <div class="pics three">
-      <figure><img src="nx-iso-front.jpg" alt="יד על המצח"><figcaption>קדימה</figcaption></figure>
-      <figure><img src="nx-iso-back.jpg" alt="ידיים מאחורי הראש"><figcaption>אחורה</figcaption></figure>
-      <figure><img src="nx-iso-side.jpg" alt="יד על צד הראש"><figcaption>לצד</figcaption></figure>
-    </div>
-    <ol>
-      <li>יד על המצח: לוחצים ראש ויד זה מול זה, והראש לא זז.</li>
-      <li>ידיים מאחורי הראש: אותו דבר אחורה.</li>
-      <li>יד על צד הראש: אותו דבר לכל צד.</li>
-    </ol>
-    <div class="dose"><span>5 שניות</span><span>5 חזרות לכל כיוון</span></div>
-    <p class="watch"><b>לשים לב:</b> לחץ עדין, בערך חצי כוח. ממשיכים לנשום.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <h2>סט 1 · שחרור: אחרי הבסיס</h2>
-
-  <section class="box" data-ex="4">
-    <div class="ex-head"><div class="num">4</div><h3>סיבוב ראש איטי<span class="en">Neck rotation</span></h3></div>
-    <div class="pics"><img src="nx-rotation.jpg" alt="ישיבה זקופה, הראש מסתובב לצד"></div>
-    <ol>
-      <li>לשבת זקוף, סנטר ישר מול הרצפה.</li>
-      <li>לסובב את הראש לאט לצד אחד, עד תחילת הכאב.</li>
-      <li>לחזור למרכז ולסובב לצד השני.</li>
-    </ol>
-    <div class="dose"><span>10 לכל צד</span></div>
-    <p class="watch"><b>לשים לב:</b> לא לדחוף מעבר לנקודת הכאב, ולא לגלגל את הראש אחורה.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="5">
-    <div class="ex-head"><div class="num">5</div><h3>אוזן לכתף<span class="en">Upper trapezius stretch</span></h3></div>
-    <div class="pics"><img src="nx-side-stretch.jpg" alt="הראש נוטה הצידה, אוזן לכיוון הכתף"></div>
-    <ol>
-      <li>לשבת או לעמוד זקוף, כתפיים למטה.</li>
-      <li>להטות את הראש כך שהאוזן מתקרבת לכתף.</li>
-      <li>להחזיק במתיחה נעימה, ואז לצד השני.</li>
-    </ol>
-    <div class="dose"><span>20 שניות</span><span>לכל צד</span></div>
-    <p class="watch"><b>לשים לב:</b> הכתף השנייה נשארת למטה. בלי למשוך חזק עם היד.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <h2>סט 2 · חיזוק שכמות: פעם ביום</h2>
-
-  <section class="box" data-ex="6">
-    <div class="ex-head"><div class="num">6</div><h3>שכיבת סמיכה מול קיר<span class="en">Wall push-up</span></h3></div>
-    <div class="pics"><img src="nx-wall-pushup.jpg" alt="עמידה מול קיר, ידיים על הקיר, כיפוף מרפקים"></div>
-    <ol>
-      <li>לעמוד מול קיר, רגליים ברוחב הכתפיים.</li>
-      <li>ידיים על הקיר קצת מתחת לגובה הכתפיים, מרפקים ישרים.</li>
-      <li>לכופף מרפקים לאט ולחזור, הראש בקו ישר עם הגב.</li>
-    </ol>
-    <div class="dose"><span>10 חזרות</span><span>1–2 סטים</span></div>
-    <p class="watch"><b>לשים לב:</b> הסנטר לא נדחף קדימה לכיוון הקיר.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="7">
-    <div class="ex-head"><div class="num">7</div><h3>חתירה בשכיבה על הבטן<span class="en">Prone rows</span></h3></div>
-    <div class="pics"><img src="nx-prone-row.jpg" alt="שכיבה על הבטן, ידיים תלויות מצדי המיטה ונמשכות למעלה"></div>
-    <ol>
-      <li>לשכב על הבטן על מיטה, ידיים תלויות משני הצדדים, כרית מתחת לבטן.</li>
-      <li>למשוך מרפקים למעלה ולקרב את השכמות זו לזו.</li>
-      <li>להוריד לאט חזרה.</li>
-    </ol>
-    <div class="dose"><span>20 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> המצח נשאר למטה. לא להרים את הראש בזמן המשיכה.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="8">
-    <div class="ex-head"><div class="num">8</div><h3>חתירה עם גומייה<span class="en">Band rows</span></h3></div>
-    <div class="pics"><img src="nx-band-row.jpg" alt="עמידה מול דלת, משיכת גומייה אחורה בשתי ידיים"></div>
-    <ol>
-      <li>לקשור גומייה לידית דלת, בגובה החזה.</li>
-      <li>לעמוד זקוף, ברכיים מעט כפופות, בטן אסופה.</li>
-      <li>למשוך את הידיים אחורה ולקרב שכמות, ואז לחזור לאט.</li>
-    </ol>
-    <div class="dose"><span>20 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> הכתפיים לא עולות לאוזניים, ולא נשענים אחורה. בלי גומייה: מכונת ה־Row בחדר הכושר במשקל קל.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <h2>סט 2 · מתיחות: אחרי החיזוק</h2>
-
-  <section class="box" data-ex="9">
-    <div class="ex-head"><div class="num">9</div><h3>מתיחת חזה במשקוף<span class="en">Doorway stretch</span></h3></div>
-    <div class="pics"><img src="nx-doorway.jpg" alt="עמידה בפתח דלת, אמות על המשקוף, צעד קדימה"></div>
-    <ol>
-      <li>לעמוד בפתח דלת, ידיים לצדדים והאמות שטוחות על המשקוף.</li>
-      <li>לעשות צעד אחד קדימה, עד מתיחה נעימה בחזה.</li>
-      <li>להחזיק ולחזור.</li>
-    </ol>
-    <div class="dose"><span>10–20 שניות</span><span>3 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> הראש נשאר מעל הכתפיים ולא נדחף קדימה.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="10">
-    <div class="ex-head"><div class="num">10</div><h3>סנטר לכיוון בית השחי<span class="en">Levator scapulae stretch</span></h3></div>
-    <div class="pics"><img src="nx-levator.jpg" alt="ישיבה על כיסא, יד אוחזת במושב, הראש מופנה באלכסון למטה"></div>
-    <ol>
-      <li>לשבת זקוף, כתפיים למטה, יד אחת אוחזת בתחתית המושב.</li>
-      <li>להפנות את הסנטר מעט לכיוון בית השחי של הצד השני.</li>
-      <li>להחזיק במתיחה נעימה בצד הצוואר, ואז להחליף צד.</li>
-    </ol>
-    <div class="dose"><span>20 שניות</span><span>3 לכל צד</span></div>
-    <p class="watch"><b>לשים לב:</b> רק עד תחילת המתיחה, בלי למשוך חזק. אם זה מעורר כאב, לדלג.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <h2>סט 3 · חימום וחיזוק: לגיוון, פעם ביום</h2>
-
-  <section class="box" data-ex="11">
-    <div class="ex-head"><div class="num">11</div><h3>גלגול כתפיים<span class="en">Shoulder roll</span></h3></div>
-    <div class="pics"><img src="nx-shoulder-roll.jpg" alt="מבט מהצד: הכתפיים נעות בתנועה עגולה"></div>
-    <ol>
-      <li>לעמוד או לשבת זקוף, סנטר מעט פנימה, ידיים רפויות.</li>
-      <li>לגלגל את הכתפיים למעלה, אחורה, למטה וקדימה, בתנועה עגולה וחלקה.</li>
-      <li>אחר כך אותו דבר בכיוון ההפוך.</li>
-    </ol>
-    <div class="dose"><span>4 סיבובים</span><span>לכל כיוון</span></div>
-    <p class="watch"><b>לשים לב:</b> רק הכתפיים זזות. הראש נשאר במקום.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="12">
-    <div class="ex-head"><div class="num">12</div><h3>סנטר פנימה בשכיבה<span class="en">Chin tuck, lying down</span></h3></div>
-    <div class="pics"><img src="nx-chin-tuck-lying.jpg" alt="שכיבה על הגב, מגבת מגולגלת מתחת לצוואר, הסנטר מתקרב לגרון"></div>
-    <ol>
-      <li>לגלגל מגבת לעובי 5–8 ס"מ, לשכב על הגב ולשים אותה מתחת לצוואר.</li>
-      <li>להנהן בעדינות, כך שהסנטר מתקרב לגרון.</li>
-      <li>העורף נשאר על הרצפה כל הזמן.</li>
-    </ol>
-    <div class="dose"><span>6 שניות</span><span>8–12 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> תנועה קטנה, בלי להרים את הראש. אם זה מעורר כאב, להקטין את התנועה או לדלג.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="13">
-    <div class="ex-head"><div class="num">13</div><h3>פתיחת גומייה, מרפקים צמודים<span class="en">Resisted shoulder-blade squeeze</span></h3></div>
-    <div class="pics"><img src="nx-band-squeeze.jpg" alt="עמידה, גומייה בשתי הידיים, מרפקים צמודים לגוף, הידיים נפתחות החוצה"></div>
-    <ol>
-      <li>לעמוד או לשבת, גומייה בשתי הידיים מלפנים, כפות הידיים למעלה.</li>
-      <li>מרפקים צמודים לגוף, כפופים בזווית ישרה.</li>
-      <li>לקרב שכמות ולפתוח את הידיים החוצה, ואז לחזור לאט.</li>
-    </ol>
-    <div class="dose"><span>8–12 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> המרפקים לא עוזבים את הגוף, והכתפיים לא עולות לאוזניים.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <h2>סט 3 · מתיחות והרפיה: טוב לסוף היום</h2>
-
-  <section class="box" data-ex="14">
-    <div class="ex-head"><div class="num">14</div><h3>מתיחת כתף אחורית<span class="en">Posterior shoulder stretch</span></h3></div>
-    <div class="pics"><img src="nx-post-shoulder.jpg" alt="יד אחת אוחזת במרפק של היד השנייה ומושכת אותה לרוחב הגוף"></div>
-    <ol>
-      <li>כתפיים רפויות. יד אחת אוחזת במרפק של היד השנייה.</li>
-      <li>למשוך את הזרוע בעדינות למעלה ולרוחב הגוף.</li>
-      <li>להחזיק במתיחה עדינה מאחורי הכתף, ואז להחליף צד.</li>
-    </ol>
-    <div class="dose"><span>15–30 שניות</span><span>2–4 לכל צד</span></div>
-    <p class="watch"><b>לשים לב:</b> הכתף לא עולה לאוזן, והמבט נשאר קדימה.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="15">
-    <div class="ex-head"><div class="num">15</div><h3>תנוחת הילד<span class="en">Child's pose</span></h3></div>
-    <div class="pics"><img src="nx-childs-pose.jpg" alt="כריעה על הברכיים, ישיבה על העקבים, ידיים שלוחות קדימה על המזרן"></div>
-    <ol>
-      <li>לכרוע על הברכיים ולשבת אחורה על העקבים.</li>
-      <li>להישען קדימה ולשלוח את הידיים רחוק על הרצפה.</li>
-      <li>הראש נח בין הזרועות, והחזה שוקע לכיוון הרצפה.</li>
-    </ol>
-    <div class="dose"><span>15–30 שניות</span><span>2–4 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> הצוואר רפוי, המצח נח על הרצפה או על כרית. אם לוחץ בברכיים, כרית בין העקבים לישבן.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="16">
-    <div class="ex-head"><div class="num">16</div><h3>פתיחת חזה בשכיבה<span class="en">Chest T stretch</span></h3></div>
-    <div class="pics"><img src="nx-chest-t.jpg" alt="שכיבה על הגב על מגבת מגולגלת לאורך הגב, ידיים ישרות לצדדים"></div>
-    <ol>
-      <li>לשכב על הגב, ברכיים כפופות, כפות הרגליים ברוחב האגן.</li>
-      <li>סנטר מעט פנימה, כתפיים רפויות, ידיים ישרות לצדדים.</li>
-      <li>לנוח בתנוחה ולנשום רגיל.</li>
-    </ol>
-    <div class="dose"><span>15–30 שניות</span><span>2–4 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> אם לא מרגישים מתיחה, לשכב על מגבת מגולגלת לאורך הגב, מעצם הזנב עד הראש. עם הזמן אפשר להאריך עד 5 דקות.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <section class="box" data-ex="17">
-    <div class="ex-head"><div class="num">17</div><h3>תנוחת "שער" בשכיבה<span class="en">Goalpost stretch</span></h3></div>
-    <div class="pics"><img src="nx-goalpost.jpg" alt="שכיבה על הגב, ידיים לצדדים והמרפקים כפופים בצורת L"></div>
-    <ol>
-      <li>לשכב על הגב, ברכיים כפופות, סנטר מעט פנימה.</li>
-      <li>ידיים לצדדים, מרפקים כפופים בצורת L, כפות הידיים למעלה.</li>
-      <li>לנוח בתנוחה ולנשום רגיל.</li>
-    </ol>
-    <div class="dose"><span>15–30 שניות</span><span>2–4 חזרות</span></div>
-    <p class="watch"><b>לשים לב:</b> בלי לדחוף את הידיים לרצפה בכוח. הן יורדות לבד כשהחזה משתחרר.</p>
-    <button class="done">סימון: עשיתי</button>
-  </section>
-
-  <h2>מתי מפסיקים</h2>
-  <div class="box stop">
-    <ul style="margin:0;padding-inline-start:22px">
-      <li>הכאב מתחזק בזמן התרגיל או למחרת.</li>
-      <li>כאב שיורד ליד, נימול או חולשה.</li>
-      <li>סחרחורת.</li>
-    </ul>
-  </div>
-
-  <p class="src">זו שגרה כללית לכאב צוואר, לא עצה רפואית. הרופא או הפיזיותרפיסט יכולים לשנות אותה.</p>
-  <p class="src">מקור התמונות:<br>
-    תרגילים 1, 3 ו־5: <a href="https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=sig54597"><bdi>MyHealth Alberta (Healthwise)</bdi></a><br>
-    תרגילים 11–17: <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=abr7628"><bdi>MyHealth Alberta: Shoulder Blade</bdi></a>, <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4447"><bdi>Healthy Upper Back</bdi></a>, <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4453"><bdi>Thoracic Outlet</bdi></a><br>
-    תרגילים 2, 4 ו־6–10: <a href="https://mayfieldclinic.com/pe-neckex.htm"><bdi>Mayfield Clinic</bdi></a></p>
-</main>
+<header><div class="top" id="top"></div><div class="tabs" id="tabs"></div></header>
+<div class="dots" id="dots"></div>
+<main id="main"></main>
+<div class="bar" id="bar"><div>
+  <button class="nav" id="prev">הקודם</button>
+  <span class="pos" id="pos"></span>
+  <button class="nav next" id="next">הבא</button>
+</div></div>
+<script>window.SITE={secs:[],ex:[],credits:{}};</script>
+<script src="data-neck.js?v=5"></script>
+<script src="data-gym.js?v=5"></script>
+<script src="data-yoga.js?v=5"></script>
+<script src="data-home.js?v=5"></script>
+<script src="credits.js?v=5"></script>
 <script>
-(function(){
-  var key='neck-ex-'+new Date().toISOString().slice(0,10), state={};
-  try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
-  var boxes=document.querySelectorAll('section[data-ex]');
-  function paint(){
-    var n=0;
-    boxes.forEach(function(s){
-      var on=!!state[s.dataset.ex], b=s.querySelector('button.done');
-      b.classList.toggle('on',on); b.textContent=on?'בוצע ✓':'סימון: עשיתי'; if(on)n++;
-    });
-    document.getElementById('count').textContent=n+' מתוך '+boxes.length+' היום';
-    document.getElementById('fill').style.width=(n/boxes.length*100)+'%';
+var IMG='img/',SECS=SITE.secs,EX=SITE.ex,CR=SITE.credits;
+var byId={},secById={};
+SECS.forEach(function(s){secById[s.id]=s});
+EX.forEach(function(e){byId[e.sec+'/'+e.id]=e;e.key=e.sec+'/'+e.id});
+function pad(n){return (n<10?'0':'')+n}
+var now=new Date(),KEY='fit-'+now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate()),done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+var sec='',tab='',idx=0,lastST=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function list(s,t){return EX.filter(function(e){return e.sec===s&&e.tab===t})}
+function secList(s){return EX.filter(function(e){return e.sec===s})}
+function tabOf(s,t){return secById[s].tabs.filter(function(x){return x.id===t})[0]}
+function exTabs(s){return secById[s].tabs.filter(function(t){return !t.kind})}
+function img(file,alt){return '<img data-s="'+IMG+file+'" alt="'+esc(alt||'')+'">'}
+function load(root){[].forEach.call(root.querySelectorAll('img[data-s]'),function(i){i.setAttribute('src',i.dataset.s);i.removeAttribute('data-s')})}
+function first(d){return Array.isArray(d)?d[0][0]:d}
+function warm(e){if(!e)return;[first(e.d),e.p].forEach(function(f){if(f){var i=new Image();i.src=IMG+f}})}
+var BADGE={ok:['b-ok','מותר'],care:['b-care','בזהירות'],skip:['b-skip','לוותר כרגע']};
+
+function topUI(){
+  $('top').innerHTML='<button class="sec homebtn'+(sec?'':' on')+'" data-sec="" aria-label="ראשי">⌂</button>'+
+    SECS.map(function(s){return '<button class="sec'+(s.id===sec?' on':'')+'" data-sec="'+s.id+'">'+s.short+'</button>'}).join('');
+  if(!sec||!secById[sec]){$('tabs').innerHTML='';$('tabs').style.display='none';return}
+  $('tabs').style.display='';
+  $('tabs').innerHTML=secById[sec].tabs.map(function(t){
+    var n=list(sec,t.id).length;
+    return '<button class="tab'+(t.id===tab?' on':'')+'" data-t="'+t.id+'">'+t.t+(n?'<small>'+n+'</small>':'')+'</button>';
+  }).join('');
+  var on=$('tabs').querySelector('.on');
+  if(on){var box=$('tabs');box.scrollLeft=on.offsetLeft-(box.clientWidth-on.offsetWidth)/2}
+}
+function render(){
+  topUI();
+  var m=$('main');$('dots').innerHTML='';$('bar').style.display='none';
+  if(sec==='credits'){m.innerHTML=creditsHTML()}
+  else if(!sec){m.innerHTML=homeHTML()}
+  else{
+    var T=tabOf(sec,tab);
+    if(T.kind==='plan')m.innerHTML=planHTML(secById[sec]);
+    else if(T.kind==='skip')m.innerHTML=skipHTML(secById[sec]);
+    else{
+      var l=list(sec,tab);if(idx>=l.length)idx=l.length-1;if(idx<0)idx=0;
+      $('bar').style.display='';
+      $('dots').innerHTML=l.map(function(e,i){return '<button class="dot'+(i===idx?' on':'')+(done[e.key]?' done':'')+'" data-i="'+i+'" aria-label="'+esc(e.he)+'">'+(i+1)+'</button>'}).join('');
+      m.innerHTML=cardHTML(l[idx]);
+      $('pos').textContent=(idx+1)+' מתוך '+l.length;
+      var et=exTabs(sec),ti=et.indexOf(T);
+      $('prev').disabled=(idx===0&&ti===0);
+      $('next').textContent=(idx===l.length-1)?(et[ti+1]?'ל'+et[ti+1].t:'סיום'):'הבא';
+      warm(l[idx+1]);
+    }
   }
-  boxes.forEach(function(s){
-    s.querySelector('button.done').addEventListener('click',function(){
-      state[s.dataset.ex]=!state[s.dataset.ex];
-      try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}
-      paint();
-    });
+  ltr(m);load(m);window.scrollTo(0,0);
+  var h=sec?('#'+sec+(tab?'/'+tab+(tabOf(sec,tab)&&!tabOf(sec,tab).kind?'/'+(idx+1):''):'')):'#';
+  if(location.hash!==h&&!(h==='#'&&!location.hash)){
+    var st=sec+'/'+tab;
+    try{ if(lastST!==null&&st!==lastST)history.pushState(null,'',h); else history.replaceState(null,'',h) }catch(e){}
+  }
+  lastST=sec+'/'+tab;
+}
+// number ranges ("12–15", "50–60%", "+10%") must read left to right inside Hebrew text
+function ltr(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,todo=[];
+  var re=/\+?\d[\d.,]*%?(?:[–×]\d[\d.,]*%?)+|\+\d+%/g;
+  while((n=w.nextNode())){ if(n.parentNode.closest('[dir=ltr],.en,.num b,.row em,.cr,bdi'))continue; if(re.test(n.nodeValue))todo.push(n); re.lastIndex=0; }
+  todo.forEach(function(n){
+    var f=document.createDocumentFragment(),s=n.nodeValue,last=0,m; re.lastIndex=0;
+    while((m=re.exec(s))){ f.appendChild(document.createTextNode(s.slice(last,m.index))); var sp=document.createElement('span'); sp.dir='ltr'; sp.style.unicodeBidi='isolate'; sp.textContent=m[0]; f.appendChild(sp); last=m.index+m[0].length; }
+    f.appendChild(document.createTextNode(s.slice(last))); n.parentNode.replaceChild(f,n);
   });
-  paint();
-})();
+}
+function crLine(k){var c=CR[k];return c?'<div class="cr">Photo: '+esc(c.by)+' · '+esc(c.lic)+'</div>':''}
+function picHTML(e){
+  if(Array.isArray(e.d)){
+    return '<div class="trio">'+e.d.map(function(x){return '<figure class="pic">'+img(x[0],x[1])+'<figcaption>'+esc(x[1])+'</figcaption></figure>'}).join('')+'</div>';
+  }
+  return '<figure class="pic'+(e.tall?' tall':'')+'">'+img(e.d,'איך עושים: '+e.he)+
+    (e.two?'<div class="two"><span>התחלה</span><span>סוף</span></div>':'')+
+    (e.dc?'<figcaption>'+esc(e.dc)+'</figcaption>':'')+(e.cr?crLine(e.cr):'')+'</figure>';
+}
+function cardHTML(e){
+  var S=secById[e.sec],b=e.st&&BADGE[e.st];
+  return '<div class="card">'+(b?'<span class="badge '+b[0]+'">'+(e.stl||b[1])+'</span>':'')+
+   '<h1>'+esc(e.he)+'</h1><p class="en">'+esc(e.en)+'</p>'+
+   '<div class="nums">'+e.nums.map(function(n){return '<div class="num"><b'+(e.nums.length>2&&String(n[0]).length>7?' class="sm"':'')+'>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div>'}).join('')+'</div>'+
+   picHTML(e)+
+   '<ol>'+e.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>'+
+   (e.note?'<div class="neck"><b>'+(e.nl||S.nl)+': </b>'+esc(e.note)+'</div>':'')+
+   (e.p?'<figure class="pic">'+img(e.p,e.pc)+'<figcaption>'+esc(e.pc)+'</figcaption></figure>':(e.pc?'<p class="soft">'+esc(e.pc)+'</p>':''))+
+   '<button class="done'+(done[e.key]?' on':'')+'" data-done="'+e.key+'">'+(done[e.key]?'עשיתי ✓':'עשיתי')+'</button></div>';
+}
+function rowHTML(key,i,right){
+  var e=byId[key];if(!e)return '';
+  return '<button class="row'+(done[key]?' done':'')+'" data-go="'+key+'"><i>'+(done[key]?'✓':(i+1))+'</i><span>'+esc(e.he)+'</span>'+(e.sec==='gym'?'<em>'+esc(e.nums[0][0])+'</em>':'<em class="he"><span dir="ltr">'+esc(e.nums[0][0])+'</span> '+esc(e.nums[0][1])+'</em>')+'</button>';
+}
+function planHTML(S){
+  var P=S.plan;
+  return '<div class="card"><h1>'+esc(P.h)+'</h1><p class="soft">'+esc(P.intro.replace('{n}',secList(S.id).length))+'</p>'+
+   '<div class="rules">'+P.rules.map(function(r){return '<div class="rule"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'}).join('')+'</div>'+
+   (P.before||[]).map(function(x){return '<h2>'+esc(x[0])+'</h2>'+x.slice(1).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}).join('')+
+   P.routines.map(function(R){
+     var n=R.ids.filter(function(i){return done[S.id+'/'+i]}).length;
+     return '<h2>'+esc(R.t)+' · '+n+' מתוך '+R.ids.length+'</h2>'+(R.note?'<p class="soft">'+esc(R.note)+'</p>':'')+
+       R.ids.map(function(id,i){return rowHTML(S.id+'/'+id,i)}).join('');
+   }).join('')+
+   (P.after||[]).map(function(x){return '<h2>'+esc(x[0])+'</h2>'+x.slice(1).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}).join('')+
+   '<p class="soft">'+esc(P.foot)+'</p></div>';
+}
+function skipHTML(S){
+  var K=S.skip;
+  return '<div class="card"><span class="badge b-skip">לוותר כרגע</span><h1>'+esc(K.h)+'</h1><p class="soft">'+esc(K.intro)+'</p>'+
+   K.items.map(function(s){return '<div class="skipitem"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span>'+(s[2]?'<figure class="pic" style="margin:8px 0 0">'+img(s[2],s[0])+'</figure>':'')+'</div>'}).join('')+
+   '<p class="soft">'+esc(K.foot)+'</p></div>';
+}
+function homeHTML(){
+  return '<div class="hero"><h1>התרגילים שלי</h1><p class="soft">'+EX.length+' תרגילים בארבעה חלקים. תרגיל אחד בכל מסך, עם תמונה, כמות והערה לצוואר.</p></div>'+
+   SECS.map(function(s){
+     var l=secList(s.id),n=l.filter(function(e){return done[e.key]}).length;
+     return '<button class="big" data-sec="'+s.id+'"><em>'+l.length+'<small>תרגילים</small></em><b>'+esc(s.t)+'</b><span>'+esc(s.sub)+'</span><u><s style="width:'+(l.length?Math.round(n/l.length*100):0)+'%"></s></u></button>';
+   }).join('')+
+   '<div class="card"><h2 style="margin-top:0">כלל הכאב</h2><p>אי־נוחות קלה (עד 3 מתוך 10) בסדר. אם הכאב בצוואר או בשכמה מתחזק, יורד ליד או מופיע נימול, מפסיקים את התרגיל.</p>'+
+   '<p class="soft">זה מידע כללי למי שמתאמן עם צוואר רגיש, לא עצה רפואית. רופא או פיזיותרפיסט יכולים לשנות את הרשימה.</p>'+
+   '<p class="soft">הסימון "עשיתי" נשמר בטלפון ומתאפס כל יום.</p>'+
+   '<button class="linkbtn" data-sec="credits">מקורות התמונות</button></div>';
+}
+function creditsHTML(){
+  var keys=Object.keys(CR);
+  return '<div class="card"><h1>מקורות התמונות</h1><p class="soft">כל התמונות הן צילומים אמיתיים. אלה המקורות והרישיונות שלהן.</p>'+
+   SITE.sources.map(function(s){return '<p class="credit"><b>'+esc(s[0])+':</b> <a href="'+s[2]+'" rel="noopener"><bdi>'+esc(s[1])+'</bdi></a>'+(s[3]?' · '+esc(s[3]):'')+'</p>'}).join('')+
+   '<h2>תנוחות היוגה, תמונה אחר תמונה</h2>'+
+   keys.map(function(k){var c=CR[k];return '<p class="credit"><bdi>'+esc(c.title)+'</bdi> · <bdi>'+esc(c.by)+'</bdi> · <a href="'+c.licurl+'" rel="noopener"><bdi>'+esc(c.lic)+'</bdi></a> · <a href="'+c.page+'" rel="noopener">המקור</a>'+(c.mod?' · '+esc(c.mod):'')+'</p>'}).join('')+
+   '<button class="linkbtn" data-sec="">חזרה לדף הראשי</button></div>';
+}
+function go(s,t,i){
+  sec=s||'';
+  if(sec&&sec!=='credits'&&!secById[sec])sec='';
+  if(sec&&sec!=='credits'){tab=(t&&tabOf(sec,t))?t:secById[sec].tabs[0].id}else tab='';
+  idx=i||0;render();
+}
+function step(d){
+  var et=exTabs(sec),T=tabOf(sec,tab),ti=et.indexOf(T),l=list(sec,tab);
+  if(d>0){ if(idx<l.length-1)go(sec,tab,idx+1); else if(et[ti+1])go(sec,et[ti+1].id,0); else go(sec,secById[sec].tabs[0].id,0); }
+  else{ if(idx>0)go(sec,tab,idx-1); else if(ti>0){var p=et[ti-1].id;go(sec,p,list(sec,p).length-1)} }
+}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-sec],[data-t],[data-i],[data-go],[data-done],#prev,#next');if(!t)return;
+  if(t.hasAttribute('data-sec'))go(t.getAttribute('data-sec'));
+  else if(t.dataset.t)go(sec,t.dataset.t,0);
+  else if(t.dataset.i)go(sec,tab,+t.dataset.i);
+  else if(t.dataset.go){var e=byId[t.dataset.go];go(e.sec,e.tab,list(e.sec,e.tab).indexOf(e))}
+  else if(t.dataset.done){var id=t.dataset.done;done[id]=!done[id];save();t.classList.toggle('on',!!done[id]);t.textContent=done[id]?'עשיתי ✓':'עשיתי';
+    var d=$('dots').querySelector('.on');if(d)d.classList.toggle('done',!!done[id]);}
+  else if(t.id==='prev')step(-1);
+  else if(t.id==='next')step(1);
+});
+var sx=0,sy=0;
+$('main').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('main').addEventListener('touchend',function(e){
+  if(!sec||sec==='credits'||tabOf(sec,tab).kind)return;
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)step(dx>0?1:-1);
+},{passive:true});
+function fromHash(){
+  var h=decodeURIComponent(location.hash.replace(/^#/,'')).split('/');
+  go(h[0],h[1],h[2]?(+h[2]-1):0);
+}
+window.addEventListener('popstate',function(){lastST=null;fromHash()});
+fromHash();
 </script>
 </body>
 </html>
