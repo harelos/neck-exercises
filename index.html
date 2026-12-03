@@ -103,11 +103,12 @@
   <button class="nav next" id="next">הבא</button>
 </div></div>
 <script>window.SITE={secs:[],ex:[],credits:{}};</script>
-<script src="data-neck.js?v=5"></script>
-<script src="data-gym.js?v=5"></script>
-<script src="data-yoga.js?v=5"></script>
-<script src="data-home.js?v=5"></script>
-<script src="credits.js?v=5"></script>
+<script src="data-neck.js?v=6"></script>
+<script src="data-left.js?v=6"></script>
+<script src="data-gym.js?v=6"></script>
+<script src="data-yoga.js?v=6"></script>
+<script src="data-home.js?v=6"></script>
+<script src="credits.js?v=6"></script>
 <script>
 var IMG='img/',SECS=SITE.secs,EX=SITE.ex,CR=SITE.credits;
 var byId={},secById={};
@@ -226,7 +227,7 @@ function skipHTML(S){
    '<p class="soft">'+esc(K.foot)+'</p></div>';
 }
 function homeHTML(){
-  return '<div class="hero"><h1>התרגילים שלי</h1><p class="soft">'+EX.length+' תרגילים בארבעה חלקים. תרגיל אחד בכל מסך, עם תמונה, כמות והערה לצוואר.</p></div>'+
+  return '<div class="hero"><h1>התרגילים שלי</h1><p class="soft">'+EX.length+' תרגילים בחמישה חלקים. תרגיל אחד בכל מסך, עם תמונה, כמות והערה לצוואר.</p></div>'+
    SECS.map(function(s){
      var l=secList(s.id),n=l.filter(function(e){return done[e.key]}).length;
      return '<button class="big" data-sec="'+s.id+'"><em>'+l.length+'<small>תרגילים</small></em><b>'+esc(s.t)+'</b><span>'+esc(s.sub)+'</span><u><s style="width:'+(l.length?Math.round(n/l.length*100):0)+'%"></s></u></button>';
